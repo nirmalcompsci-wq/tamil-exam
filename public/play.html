@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#5b4bdb"><title>தமிழ் விளையாட்டு · விளையாடு</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css"><script src="/socket.io/socket.io.js" defer></script><script src="/play.js" defer></script>
+</head>
+<body class="phone-page">
+  <main class="phone-wrap">
+    <header class="phone-header"><div class="brand-mark" aria-hidden="true">அ</div><h1>தமிழ் அறிவுத் திருவிழா</h1><div id="phoneStatus" class="status-pill">விளையாட்டில் சேருங்கள்</div></header>
+    <section class="phone-card" id="joinCard">
+      <h2>விளையாட்டில் சேருவோம்! 🎉</h2>
+      <form id="joinForm">
+        <label class="label" for="roomInput">4 எழுத்துக் குறியீடு</label><input class="input" id="roomInput" maxlength="4" autocomplete="one-time-code" autocapitalize="characters" required placeholder="உதா: KAVI">
+        <label class="label" for="nameInput" style="margin-top:16px">உங்கள் பெயர்</label><input class="input" id="nameInput" maxlength="24" autocomplete="name" required placeholder="பெயரை எழுதுங்கள்">
+        <button class="btn green" style="width:100%;margin-top:18px;min-height:58px;font-size:19px" type="submit">🚀 விளையாட்டில் சேர்</button>
+      </form>
+      <div id="joinError" aria-live="polite"></div>
+    </section>
+    <section class="phone-card hidden" id="playCard" aria-live="polite"></section>
+  </main>
+</body>
+</html>

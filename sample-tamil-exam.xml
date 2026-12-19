@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exam title="இரண்டாம் வகுப்பு தமிழ் - பருவம் 1">
+  <section name="பொருள் தருக" type="meaning">
+    <question points="1" time="30">
+      <text>வானம் என்பதன் பொருள் என்ன?</text>
+      <option id="A">ஆகாயம்</option><option id="B">பூமி</option><option id="C">கடல்</option>
+      <answer>A</answer>
+    </question>
+    <question points="1" time="30">
+      <text>மகிழ்ச்சி என்பதன் பொருள் என்ன?</text>
+      <option id="A">கோபம்</option><option id="B">சந்தோஷம்</option><option id="C">சோகம்</option>
+      <answer>B</answer>
+    </question>
+    <question points="1" time="30">
+      <text>விரைவு என்பதன் பொருள் என்ன?</text>
+      <option id="A">மெதுவாக</option><option id="B">அமைதியாக</option><option id="C">வேகம்</option>
+      <answer>C</answer>
+    </question>
+    <question points="1" time="30">
+      <text>அன்னை என்றால் யார்?</text>
+      <option id="A">தாய்</option><option id="B">தந்தை</option><option id="C">நண்பன்</option>
+      <answer>A</answer>
+    </question>
+    <question points="1" time="30">
+      <text>இனிமை என்பதன் பொருள் என்ன?</text>
+      <option id="A">கசப்பு</option><option id="B">சுவை</option><option id="C">உப்பு</option>
+      <answer>B</answer>
+    </question>
+  </section>
+
+  <section name="பொருத்துக" type="match">
+    <question points="4" time="60">
+      <text>சரியானவற்றைப் பொருத்துக</text>
+      <pair left="பசு" right="பால்"/><pair left="கோழி" right="முட்டை"/>
+      <pair left="தேனீ" right="தேன்"/><pair left="மரம்" right="நிழல்"/>
+    </question>
+    <question points="4" time="60">
+      <text>சரியானவற்றைப் பொருத்துக</text>
+      <pair left="சூரியன்" right="பகல்"/><pair left="நிலா" right="இரவு"/>
+      <pair left="மீன்" right="நீர்"/><pair left="பறவை" right="வானம்"/>
+    </question>
+  </section>
+
+  <section name="விடுபட்ட இடங்களை நிரப்புக" type="fill">
+    <wordbox>மாம்பழம், பூனை, பள்ளி</wordbox>
+    <question points="1" time="30">
+      <text>நான் ______ க்குச் செல்கிறேன்.</text>
+      <option id="A">பள்ளி</option><option id="B">பூனை</option><option id="C">மாம்பழம்</option><answer>A</answer>
+    </question>
+    <question points="1" time="30">
+      <text>மாமரத்தில் இனிய ______ காய்க்கும்.</text>
+      <option id="A">கல்</option><option id="B">மாம்பழம்</option><option id="C">பந்து</option><answer>B</answer>
+    </question>
+    <question points="1" time="30">
+      <text>______ பால் குடிக்கும்.</text>
+      <option id="A">பூனை</option><option id="B">காகம்</option><option id="C">மீன்</option><answer>A</answer>
+    </question>
+    <question points="1" time="30">
+      <text>நாம் ______ கொண்டு எழுதுகிறோம்.</text>
+      <option id="A">கரண்டி</option><option id="B">பென்சில்</option><option id="C">கிண்ணம்</option><answer>B</answer>
+    </question>
+    <question points="1" time="30">
+      <text>பறவைகள் ______ பறக்கின்றன.</text>
+      <option id="A">நீரில்</option><option id="B">தரையில்</option><option id="C">வானில்</option><answer>C</answer>
+    </question>
+  </section>
+
+  <section name="விடையளி" type="answer">
+    <passage>சிறிய குருவி ஒன்று மரத்தில் கூடு கட்டியது. அது தினமும் தன் குஞ்சுகளுக்கு உணவு கொடுத்தது. மழை வந்தபோது, குஞ்சுகளை அன்புடன் காத்தது.</passage>
+    <question points="1" time="30">
+      <text>குருவி எங்கே கூடு கட்டியது?</text>
+      <option id="A">மரத்தில்</option><option id="B">குளத்தில்</option><option id="C">வீட்டில்</option>
+      <answer>A</answer><modelAnswer>குருவி மரத்தில் கூடு கட்டியது.</modelAnswer>
+    </question>
+    <question points="1" time="30">
+      <text>குருவி யாருக்கு உணவு கொடுத்தது?</text>
+      <option id="A">மீன்களுக்கு</option><option id="B">தன் குஞ்சுகளுக்கு</option><option id="C">பூனைக்கு</option>
+      <answer>B</answer><modelAnswer>குருவி தன் குஞ்சுகளுக்கு உணவு கொடுத்தது.</modelAnswer>
+    </question>
+    <question scored="false">
+      <text>மழை வந்தபோது குருவி என்ன செய்தது?</text>
+      <modelAnswer>மழை வந்தபோது குருவி தன் குஞ்சுகளை அன்புடன் காத்தது.</modelAnswer>
+    </question>
+  </section>
+</exam>

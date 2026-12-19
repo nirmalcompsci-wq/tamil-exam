@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5b4bdb"><title>வகுப்பு விளையாட்டு · Host</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css"><script src="/socket.io/socket.io.js" defer></script><script src="/host.js" defer></script>
+</head>
+<body>
+  <main class="page-wrap">
+    <header class="topbar"><div><a href="/" class="subtle">← முகப்பு</a><h1>📺 வகுப்பு விளையாட்டு</h1></div><span class="status-pill" id="connectionStatus">சேவையகத்துடன் இணைகிறது…</span></header>
+    <section class="panel" id="setupPanel">
+      <h2>வினாத்தாளைத் தேர்ந்தெடுக்கவும்</h2>
+      <p class="help">தமிழ் வினாத்தாள் XML கோப்பை பதிவேற்றுங்கள். மாதிரி வினாத்தாள் திட்டக் கோப்புறையில் உள்ளது.</p>
+      <form id="uploadForm" class="form-row">
+        <div><label class="label" for="examFile">XML கோப்பு</label><input class="input" id="examFile" name="exam" type="file" accept=".xml,application/xml,text/xml" required></div>
+        <button class="btn" type="submit">📄 வினாத்தாளை ஏற்று</button>
+      </form>
+      <div id="uploadMessage" aria-live="polite"></div>
+      <div id="examSummary" class="hidden" style="margin-top:16px"></div>
+      <details style="margin-top:18px"><summary style="cursor:pointer;font-weight:700">🖼️ விருப்பம்: படம் / ஒலி கோப்புகள் ZIP பதிவேற்று</summary>
+        <form id="mediaUploadForm" class="form-row" style="margin-top:12px">
+          <div><label class="label" for="mediaFile">படங்கள் / ஒலி உள்ள ZIP கோப்பு</label><input class="input" id="mediaFile" type="file" accept=".zip,application/zip"></div>
+          <button class="btn secondary" type="submit">கோப்புகளைப் பதிவேற்று</button>
+        </form>
+        <p class="help">XML-ல் கோப்புப் பாதையை media/கோப்புப்பெயர் என்று குறிப்பிடுங்கள். அல்லது public/images கோப்புறையில் வைக்கலாம்.</p>
+      </details>
+      <div id="roomOptions" class="hidden" style="margin-top:20px">
+        <div class="form-row">
+          <div><label class="label" for="playMode">விளையாட்டு முறை</label><select class="select" id="playMode"><option value="individual">ஒவ்வொருவரும் தனியாக</option><option value="team">ஒரு குழுவுக்கு ஒரு கைப்பேசி</option></select></div>
+          <label style="display:flex;align-items:center;gap:10px;padding:12px 0"><input id="timerToggle" type="checkbox" checked style="width:22px;height:22px"> நேரக் கணிப்பு இயக்கு</label>
+          <button class="btn green" id="createRoomBtn" type="button">🎉 புதிய விளையாட்டை உருவாக்கு</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameArea" class="host-layout hidden" style="margin-top:18px">
+      <div class="host-main">
+        <section class="panel host-stage" id="stage"><div class="empty-state">விளையாட்டு தொடங்கத் தயாராகிறது…</div></section>
+        <section class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+            <div><strong id="answerCounter">பதில்கள்: 0</strong><span class="help" id="timerLabel" style="margin-left:12px"></span></div>
+            <div class="control-row" id="hostControls"></div>
+          </div>
+          <div class="progress-track" id="timerTrack"><div class="progress-fill" id="timerFill"></div></div>
+        </section>
+        <section class="panel" id="resultsPanel"><h2>🏅 மதிப்பெண்கள்</h2><div id="resultsContent" class="empty-state">விளையாட்டு தொடங்கியதும் மதிப்பெண்கள் இங்கே தெரியும்.</div></section>
+      </div>
+      <aside class="host-side">
+        <section class="panel" style="text-align:center">
+          <h2 style="margin-bottom:5px">விளையாட்டு குறியீடு</h2><div class="room-code" id="roomCode">----</div>
+          <img class="qr-image" id="qrImage" alt="விளையாட்டில் சேர QR குறியீடு" style="margin-top:9px">
+          <p class="help" id="joinUrl" style="overflow-wrap:anywhere;margin-bottom:0"></p>
+        </section>
+        <section class="panel"><h2>விளையாடுபவர்கள் <span id="playerCount">(0)</span></h2><ul class="roster" id="playerList"><li class="empty-state" style="grid-column:1/-1">குழந்தைகள் சேரும் வரை காத்திருக்கிறோம்…</li></ul></section>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>
